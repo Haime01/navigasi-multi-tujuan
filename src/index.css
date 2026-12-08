@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Layar penuh tanpa scroll halaman; yang scroll hanya panel samping */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Marker pin pada peta ----------
+   Elemen luar (.map-marker) dikelola MapLibre (posisi & drag).
+   Pin berbentuk tetesan air: persegi bersudut membulat 3 sisi, diputar -45°. */
+.map-marker {
+  width: 34px;
+  height: 34px;
+  cursor: grab;
+}
+.map-marker:active {
+  cursor: grabbing;
+}
+.marker-pin {
+  width: 34px;
+  height: 34px;
+  border: 3px solid #ffffff;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+.map-marker:hover .marker-pin {
+  transform: rotate(-45deg) scale(1.1);
+}
+.marker-pin > span {
+  transform: rotate(45deg); /* tegakkan kembali teks nomor */
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+.marker-pin.is-start > span {
+  font-size: 12px;
+}
+
+/* ---------- Ikon kendaraan simulasi ---------- */
+.vehicle-marker {
+  width: 40px;
+  height: 40px;
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.45));
+  pointer-events: none;
+}
